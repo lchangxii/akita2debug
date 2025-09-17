@@ -12,6 +12,7 @@ type MsgMeta struct {
 	SendTime, RecvTime VTimeInSec
 	TrafficClass       int
 	TrafficBytes       int
+	WavefrontID        string
 }
 
 // Rsp is a special message that is used to indicate the completion of a

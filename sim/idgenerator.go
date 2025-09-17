@@ -13,6 +13,10 @@ var idGeneratorMutex sync.Mutex
 var idGeneratorInstantiated bool
 var idGenerator IDGenerator
 
+var idDebugGeneratorMutex sync.Mutex
+var idDebugGeneratorInstantiated bool
+var idDebugGenerator IDGenerator
+
 // IDGenerator can generate IDs
 type IDGenerator interface {
 	// Generate an ID
@@ -71,6 +75,24 @@ func GetIDGenerator() IDGenerator {
 	idGeneratorInstantiated = true
 	idGeneratorMutex.Unlock()
 	return idGenerator
+}
+
+// GetIDGenerator returns the ID generator used in the current simulation
+func GetDebugIDGenerator() IDGenerator {
+	if idDebugGeneratorInstantiated {
+		return idDebugGenerator
+	}
+
+	idDebugGeneratorMutex.Lock()
+	if idDebugGeneratorInstantiated {
+		idDebugGeneratorMutex.Unlock()
+		return idDebugGenerator
+	}
+
+	idDebugGenerator = &sequentialIDGenerator{}
+	idDebugGeneratorInstantiated = true
+	idDebugGeneratorMutex.Unlock()
+	return idDebugGenerator
 }
 
 type sequentialIDGenerator struct {

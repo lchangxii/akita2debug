@@ -1,6 +1,10 @@
 package mem
 
-import "github.com/sarchlab/akita/v3/sim"
+import (
+	"log"
+
+	"github.com/sarchlab/akita/v3/sim"
+)
 
 // LowModuleFinder helps a cache unit or a akita to find the low module that
 // should hold the data at a certain address
@@ -58,6 +62,7 @@ type BankedLowModuleFinder struct {
 // Find returns the port that can provide the data.
 func (f *BankedLowModuleFinder) Find(address uint64) sim.Port {
 	i := address / f.BankSize
+	log.Printf("%v %v", i, f.BankSize)
 	return f.LowModules[i]
 }
 
